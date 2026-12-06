@@ -1,0 +1,19 @@
+---
+layout: default
+title: 공부 노트
+---
+
+<h1>주제별 공부 노트</h1>
+
+{% for topic in site.categories %}
+  <details name="study-topics">
+    <summary>{{ topic[0] | escape }}</summary>
+    <ul>
+      {% for post in topic[1] %}
+        <li><a href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </details>
+{% else %}
+  <p>아직 공개된 공부 노트가 없어요.</p>
+{% endfor %}
