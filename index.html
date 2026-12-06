@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 공부 노트
+title: 기록
 ---
 
-<h1>주제별 공부 노트</h1>
+<h1>기록</h1>
 
 {% for topic in site.categories %}
   <details name="study-topics">
@@ -15,5 +15,5 @@ title: 공부 노트
     </ul>
   </details>
 {% else %}
-  <p>아직 공개된 공부 노트가 없어요.</p>
+  <p>아직 공개된 기록이 없어요.</p>
 {% endfor %}
