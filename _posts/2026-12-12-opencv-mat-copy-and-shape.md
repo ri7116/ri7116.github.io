@@ -7,7 +7,7 @@ permalink: /opencv/mat-copy-and-shape/
 
 # OpenCV C++에서 Mat 값 채우기, 복사하기, 모양 바꾸기
 
-[지난 글](/opencv/mat-size/)에서 `cv::Mat`을 만들고 작업용 메모리를 재사용하는 방법을 정리했다. 이번에는 `src.copyTo(dst)`를 호출하면 두 이미지가 데이터를 공유하는지 궁금했다. 복사와 공유를 먼저 구분하고, 마스크로 픽셀을 골라 덮어쓰는 방법까지 정리했다. 예제는 `<opencv2/core.hpp>`와 `<opencv2/imgproc.hpp>`를 사용하며, OpenCV 4.14.0에서 실행해 확인했다.
+[지난 글](/opencv/mat-size/)에서 `cv::Mat`을 만들고 작업용 메모리를 재사용하는 방법을 정리했다. 이번에는 `src.copyTo(dst)`를 호출하면 두 이미지가 데이터를 공유하는지 궁금했다. 복사와 공유를 먼저 구분하고, 마스크로 픽셀을 골라 덮어쓰는 방법까지 정리했다.
 
 ## `setTo()`, `copyTo()`, `clone()`에서 값이 바뀌는 곳
 
