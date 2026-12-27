@@ -1,0 +1,49 @@
+{%- if page.collection == "posts" -%}
+  {%- assign description = page.content | split: "</h1>" | last | strip_html | normalize_whitespace | truncate: 150 -%}
+{%- else -%}
+  {%- assign description = site.description -%}
+{%- endif -%}
+{%- assign version = site.time | date: "%s" -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ description | escape_once }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ description | escape_once }}">
+  <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ site.avatar }}">
+  <script>
+    // 화면이 그려지기 전에 저장해 둔 테마와 사이드바 상태를 적용한다.
+    (function (root) {
+      var dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = localStorage.getItem('theme') || (dark ? 'dark' : 'light');
+      if (localStorage.getItem('sidebar') === 'closed') root.dataset.sidebar = 'closed';
+    })(document.documentElement);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ version }}">
+  <script src="{{ '/assets/js/blog.js' | relative_url }}?v={{ version }}" defer></script>
+</head>
+<body>
+  {% include sidebar.html %}
+  <div class="page">
+    {% include topbar.html %}
+    <div class="columns">
+      <main id="main">
+        {{ content }}
+      </main>
+      <section id="search-results" aria-live="polite" hidden></section>
+      {% include panel.html %}
+    </div>
+  </div>
+  <div class="backdrop"></div>
+</body>
+</html>

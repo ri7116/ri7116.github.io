@@ -2,6 +2,7 @@
 layout: default
 title: "OpenCV C++에서 이미지 필터링, 블러링, 샤프닝, 잡음 제거"
 categories: [OpenCV]
+tags: [C++, 영상 처리]
 permalink: /opencv/image-filtering/
 ---
 

@@ -2,6 +2,7 @@
 layout: default
 title: "OpenCV C++에서 Mat 만들기와 재사용하기"
 categories: [OpenCV]
+tags: [C++, Mat]
 permalink: /opencv/mat-size/
 ---
 

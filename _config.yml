@@ -1,2 +1,11 @@
-theme: jekyll-theme-minimal
+title: 기록
+description: 공부한 질문과 답을 정리하는 곳
+url: https://ri7116.github.io
 lang: ko
+timezone: Asia/Seoul
+
+# 왼쪽 사이드바
+author: Yoo
+tagline: # 이름 아래에 보일 한 줄. 비워 두면 표시하지 않는다.
+avatar: https://avatars.githubusercontent.com/u/121166835?s=240
+github_username: ri7116

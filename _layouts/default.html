@@ -1,0 +1,40 @@
+---
+layout: base
+---
+{%- comment -%}
+  글은 본문을 "# 제목"으로 시작한다. 제목은 아래 머리글에서 따로 보여 주므로 본문의 첫 h1은 뺀다.
+{%- endcomment -%}
+{%- assign body = content | strip -%}
+{%- assign opening = body | slice: 0, 3 -%}
+{%- if opening == "<h1" -%}
+  {%- assign heading = body | split: "</h1>" | first | append: "</h1>" -%}
+  {%- assign body = body | remove_first: heading -%}
+{%- endif -%}
+<article class="post">
+  <header class="post-header">
+    <h1>{{ page.title | escape }}</h1>
+    {%- if page.date %}
+    <p>게시 <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y.%m.%d" }}</time></p>
+    {%- endif %}
+  </header>
+  <div class="post-body">
+    {{ body }}
+  </div>
+  {%- if page.tags.size > 0 %}
+  <footer class="chips post-tags">
+    {%- for tag in page.tags %}
+    <a class="chip" href="{{ '/' | relative_url }}?tag={{ tag | url_encode }}">{{ tag | escape }}</a>
+    {%- endfor %}
+  </footer>
+  {%- endif %}
+</article>
+{%- if page.previous or page.next %}
+<nav class="post-nav" aria-label="이전 글과 다음 글">
+  {%- if page.previous %}
+  <a href="{{ page.previous.url | relative_url }}" rel="prev"><span>이전 글</span>{{ page.previous.title | escape }}</a>
+  {%- endif %}
+  {%- if page.next %}
+  <a class="next" href="{{ page.next.url | relative_url }}" rel="next"><span>다음 글</span>{{ page.next.title | escape }}</a>
+  {%- endif %}
+</nav>
+{%- endif %}

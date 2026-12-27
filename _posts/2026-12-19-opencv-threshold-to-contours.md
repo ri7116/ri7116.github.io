@@ -2,6 +2,7 @@
 layout: default
 title: "OpenCV C++에서 이진화부터 외곽선 검출까지"
 categories: [OpenCV]
+tags: [C++, 영상 처리]
 permalink: /opencv/threshold-to-contours/
 ---
 

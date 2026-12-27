@@ -2,6 +2,7 @@
 layout: default
 title: "선형대수 기초 1 — 선형결합부터 기저와 차원까지"
 categories: [선형대수학]
+tags: [벡터]
 permalink: /linear-algebra/span-basis-dimension/
 ---
 

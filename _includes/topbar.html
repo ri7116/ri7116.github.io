@@ -1,0 +1,21 @@
+<header class="topbar">
+  <button type="button" id="sidebar-toggle" aria-label="사이드바 여닫기" aria-controls="sidebar">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path stroke="currentColor" stroke-width="1.6" d="M1 3h14M1 8h14M1 13h14"/></svg>
+  </button>
+  <nav class="breadcrumb" aria-label="현재 위치">
+    {%- if page.url == "/" %}
+    <span>홈</span>
+    {%- else %}
+    <a href="{{ '/' | relative_url }}">홈</a>
+    {%- assign category = page.categories | first %}
+    {%- if category %}
+    <a href="{{ '/' | relative_url }}?category={{ category | url_encode }}">{{ category | escape }}</a>
+    {%- endif %}
+    <span class="current">{{ page.title | escape }}</span>
+    {%- endif %}
+  </nav>
+  <label class="search">
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M11 11l4 4M12.2 6.6a5.6 5.6 0 1 1-11.2 0 5.6 5.6 0 0 1 11.2 0Z"/></svg>
+    <input type="search" id="search" placeholder="검색..." aria-label="글 검색" autocomplete="off" data-index="{{ '/search.json' | relative_url }}">
+  </label>
+</header>

@@ -1,0 +1,36 @@
+---
+layout: base
+---
+<header class="home-header">
+  <h1>{{ site.title | escape }}</h1>
+  <p>{{ site.description | escape }}</p>
+</header>
+
+<div class="filters">
+  {%- if site.tags.size > 0 %}
+  <div class="mode-toggle" role="group" aria-label="분류 기준">
+    <button type="button" data-mode="category" aria-pressed="true">카테고리</button>
+    <button type="button" data-mode="tag" aria-pressed="false">태그</button>
+  </div>
+  {%- endif %}
+  {% include chips.html mode="category" label="카테고리" groups=site.categories %}
+  {% include chips.html mode="tag" label="태그" groups=site.tags %}
+</div>
+
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{%- for year in years %}
+<section class="year">
+  <h2>{{ year.name }}</h2>
+  <ul class="post-list">
+    {%- for post in year.items %}
+    <li data-category="{{ post.categories | join: '|' | escape }}" data-tag="{{ post.tags | join: '|' | escape }}">
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%m.%d" }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <span class="row-category">{{ post.categories | join: ", " | escape }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- else %}
+<p class="empty">아직 공개된 기록이 없어요.</p>
+{%- endfor %}

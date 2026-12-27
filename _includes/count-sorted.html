@@ -1,0 +1,10 @@
+{%- comment -%}
+  include.groups(site.categories 또는 site.tags)를 글이 많은 순서로 정렬해 sorted에 담는다.
+  Liquid로는 개수순 정렬을 바로 할 수 없어 "10000-개수|이름" 문자열을 만들어 정렬한다.
+{%- endcomment -%}
+{%- assign keys = "" -%}
+{%- for group in include.groups -%}
+  {%- assign rank = 10000 | minus: group[1].size | prepend: "0000" | slice: -5, 5 -%}
+  {%- capture keys -%}{{ keys }}{% unless forloop.first %}~~{% endunless %}{{ rank }}|{{ group[0] }}{%- endcapture -%}
+{%- endfor -%}
+{%- assign sorted = keys | split: "~~" | sort -%}

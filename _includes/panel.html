@@ -1,0 +1,28 @@
+<aside class="panel" aria-label="보조 정보">
+  <section>
+    <h2>최근 업데이트</h2>
+    <ul>
+      {%- for post in site.posts limit: 5 %}
+      <li><a href="{{ post.url | relative_url }}" title="{{ post.title | escape }}">{{ post.title | escape }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- if page.collection == "posts" %}
+  {%- if site.tags.size > 0 %}
+  {%- include count-sorted.html groups=site.tags %}
+  <section>
+    <h2>인기 태그</h2>
+    <div class="chips">
+      {%- for key in sorted limit: 10 %}
+      {%- assign name = key | slice: 6, 200 %}
+      <a class="chip" href="{{ '/' | relative_url }}?tag={{ name | url_encode }}">{{ name | escape }}</a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  <section class="toc" hidden>
+    <h2>목차</h2>
+    <ul></ul>
+  </section>
+  {%- endif %}
+</aside>

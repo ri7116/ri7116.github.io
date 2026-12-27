@@ -2,6 +2,7 @@
 layout: default
 title: "OpenCV C++에서 어파인 변환으로 이동, 전단, 크기, 회전하기"
 categories: [OpenCV]
+tags: [C++, 영상 처리]
 permalink: /opencv/affine-transform/
 ---
 

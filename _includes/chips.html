@@ -1,0 +1,8 @@
+{%- include count-sorted.html groups=include.groups -%}
+<div class="chips" role="group" aria-label="{{ include.label }}" data-chips="{{ include.mode }}"{% if include.mode != "category" %} hidden{% endif %}>
+  <button type="button" class="chip" data-value="" aria-pressed="true">전체 <span>{{ site.posts.size }}</span></button>
+  {%- for key in sorted %}
+  {%- assign name = key | slice: 6, 200 %}
+  <button type="button" class="chip" data-value="{{ name | escape }}" aria-pressed="false">{{ name | escape }} <span>{{ include.groups[name].size }}</span></button>
+  {%- endfor %}
+</div>

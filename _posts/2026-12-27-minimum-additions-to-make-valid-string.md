@@ -2,6 +2,7 @@
 layout: default
 title: "LeetCode 2645: 케이스 분류를 식 한 줄로 줄이기"
 categories: [알고리즘]
+tags: [C++, LeetCode]
 permalink: /algorithm/minimum-additions-to-make-valid-string/
 ---
 

@@ -2,6 +2,7 @@
 layout: default
 title: "OpenCV C++에서 Mat 값 채우기, 복사하기, 모양 바꾸기"
 categories: [OpenCV]
+tags: [C++, Mat]
 permalink: /opencv/mat-copy-and-shape/
 ---
 
